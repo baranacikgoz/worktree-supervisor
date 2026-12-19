@@ -16,6 +16,7 @@ Claude Code can already create a worktree and keep a session inside it. This plu
 - **An explicit "done".** `/wt:done` commits, takes the default branch into the branch, runs your checks and records the commit. Nothing unrecorded is merged or removed.
 - **A merge that looks first.** Branches are merged one at a time. A worktree with a busy or waiting session is left alone. A conflict stops the run and is yours to decide.
 - **An early warning.** `/wt:status` names the files that more than one worktree changed.
+- **No re-merging of merged work.** A branch whose changes are already in the default branch as a squash or rebase merge is removed instead. The GitHub preset also asks for its pull request.
 - **No conflicts from generated files.** Files you mark as owned by the main checkout are regenerated after each merge and committed separately.
 
 ## Install
@@ -47,7 +48,7 @@ macOS or Linux, Git, Python 3.9 or newer, Claude Code. Windows is not supported.
 ## Limits
 
 - The guard is a safety net against mistakes, not a sandbox. It does not see what a background command writes later, ignored files, or a command that writes and commits in one go.
-- When Claude Code itself removes a worktree (leaving a session and choosing to remove it), the branch stays. Delete it with `git branch -d`.
+- When Claude Code itself removes a worktree (leaving a session and choosing to remove it), the branch stays until the next `/wt:merge`, which deletes it if nothing would be lost.
 - Claude Code does not clean up the worktrees of subagents that a plugin hook created. `/wt:done` followed by `/wt:merge` removes them like any other.
 
 ## Develop

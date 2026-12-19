@@ -1,0 +1,3 @@
+{
+  "mergedElsewhere": ["python3 -I \"$WT_PLUGIN/adapters/github_pr.py\""]
+}

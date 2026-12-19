@@ -10,6 +10,7 @@ from . import git
 
 FILE = ".claude/wt.json"
 DRIVER = "main-owned"
+PLUGIN_ROOT = Path(__file__).resolve().parents[2]
 
 
 class ConfigError(Exception):
@@ -28,6 +29,7 @@ class Config:
     main_owned: tuple = ()
     after_merge: tuple = ()
     after_create: tuple = ()
+    merged_elsewhere: tuple = ()
     env: dict = field(default_factory=dict)
     review: str = ""
 
@@ -42,7 +44,7 @@ class Config:
             raise ConfigError(f"{FILE} cannot be read: {error}")
         if not isinstance(data, dict):
             raise ConfigError(f"{FILE} must hold a JSON object")
-        unknown = sorted(set(data) - {"mainOwned", "afterMerge", "afterCreate", "env", "review"})
+        unknown = sorted(set(data) - {"mainOwned", "afterMerge", "afterCreate", "mergedElsewhere", "env", "review"})
         if unknown:
             raise ConfigError(f"{FILE}: unknown keys: {', '.join(unknown)}")
         env = data.get("env", {})
@@ -55,6 +57,7 @@ class Config:
             main_owned=_strings(data, "mainOwned"),
             after_merge=_strings(data, "afterMerge"),
             after_create=_strings(data, "afterCreate"),
+            merged_elsewhere=_strings(data, "mergedElsewhere"),
             env=env,
             review=review,
         )

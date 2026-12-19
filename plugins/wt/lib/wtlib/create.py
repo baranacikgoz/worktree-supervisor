@@ -11,10 +11,9 @@ import sys
 from pathlib import Path
 
 from . import git, sessions
-from .config import Config, ConfigError
+from .config import PLUGIN_ROOT, Config, ConfigError
 
 INCLUDE_FILE = ".worktreeinclude"
-PLUGIN_ROOT = Path(__file__).resolve().parents[2]
 FETCH_TIMEOUT_SECONDS = 15
 
 
