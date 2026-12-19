@@ -51,6 +51,7 @@ class CreateTest(RepositoryTest):
         self.write(self.main / ".worktreeinclude", "node_modules/\n")
         self.write(self.main / "same/package-lock.json", "{}")
         self.write(self.main / "changed/package-lock.json", "{}")
+        self.write(self.main / "never-installed/package-lock.json", "{}")
         self.configure(afterCreate=['python3 -I "$WT_PLUGIN/adapters/node_deps.py"'])
         self.write(self.main / "same/node_modules/a.js", "")
         self.write(self.main / "changed/node_modules/a.js", "")

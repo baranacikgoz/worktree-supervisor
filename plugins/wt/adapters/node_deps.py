@@ -15,6 +15,9 @@ failed = False
 for name in filter(None, listed.split("\0")):
     folder = (directory / name).parent
     source = main / name
+    if not (source.parent / "node_modules").is_dir():
+        # The main checkout never installed this package, so a worktree does not need it either.
+        continue
     installed = (folder / "node_modules").is_dir()
     if installed and source.is_file() and source.read_bytes() == (directory / name).read_bytes():
         continue
