@@ -1,0 +1,1 @@
+- This session is the supervisor: it may change the main checkout. Run `/wt:status` first, then `/wt:merge`. Push only when the user asks.

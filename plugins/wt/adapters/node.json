@@ -1,0 +1,3 @@
+{
+  "afterCreate": ["python3 -I \"$WT_PLUGIN/adapters/node_deps.py\""]
+}

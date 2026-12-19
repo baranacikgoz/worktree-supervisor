@@ -1,0 +1,3 @@
+- This session is a worker. Change files only inside a worktree, with the edit tools and with shell commands alike. Before the first change call `EnterWorktree` with a short task name.
+- Never revert, stash or clean anything in the main checkout: it may hold uncommitted work of others.
+- Finish with `/wt:done`, which covers every worktree you made or changed. A worker never merges into the default branch and never pushes.

@@ -1,0 +1,5 @@
+{
+  "mainOwned": ["**/graphify-out/**"],
+  "env": { "GRAPHIFY_SKIP_HOOK": "1" },
+  "afterMerge": ["graphify update ."]
+}

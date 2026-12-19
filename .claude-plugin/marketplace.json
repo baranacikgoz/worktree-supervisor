@@ -1,0 +1,12 @@
+{
+  "name": "worktree-supervisor",
+  "description": "Parallel Claude Code sessions with a supervisor",
+  "owner": { "name": "baranacikgoz" },
+  "plugins": [
+    {
+      "name": "wt",
+      "source": "./plugins/wt",
+      "description": "Worktrees, a main checkout guard and supervised, gated merges."
+    }
+  ]
+}

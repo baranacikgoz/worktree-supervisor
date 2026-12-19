@@ -1,0 +1,8 @@
+{
+  "name": "wt",
+  "description": "Run Claude Code sessions in parallel in one repository: worktrees, a main checkout guard and supervised, gated merges.",
+  "author": { "name": "baranacikgoz" },
+  "repository": "https://github.com/baranacikgoz/worktree-supervisor",
+  "license": "MIT",
+  "keywords": ["git", "worktree", "parallel", "merge"]
+}
